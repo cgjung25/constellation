@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constellation — planche systémique</title>
+<meta name="description" content="Planche systémique numérique pour coachs, consultants et thérapeutes : constellations familiales, organisationnelles et structurelles. Hors ligne, données sur l'appareil.">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="author" content="Jean-François Thiriet — www.jfthiriet.fr">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+:root{
+  --bg:#F4EFE6;--panel:#FBF8F2;--line:#E4DACB;--line2:#D9CFBF;--ink:#2B2A28;--muted:#6B655C;--soft:#5A554E;
+  --terra:#B8583A;--terra-d:#8E3F27;--sage:#5E7A63;--slate:#4F6D8F;--danger:#9E3B2A;--board:#E7D5B5;--out:#EFE6D6;
+  --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0}
+.cap{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel);font-size:14px;display:inline-flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap}
+.btn.sm{min-height:40px;padding:0 12px;font-size:13px;border-radius:8px;background:#fff}
+.btn.primary{background:var(--terra);border-color:var(--terra);color:#fff;font-weight:600}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--panel);font-weight:600}
+.btn.sage{background:var(--sage);border-color:var(--sage);color:#fff;font-weight:600}
+.btn.danger{color:var(--danger);border-color:#D9A99B}
+.btn.danger-fill{background:var(--danger);border-color:var(--danger);color:#fff;font-weight:600}
+.btn.big{min-height:48px;padding:0 18px;font-size:16px;font-weight:600;border-radius:12px}
+.btn.on{background:#E3EBE2;border-color:var(--sage)}
+.pill{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:13px;font-weight:600}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.field input,.field textarea,.field select{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-size:15px;font-weight:400;resize:vertical}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:var(--serif);font-size:21px;font-weight:600}
+
+/* ---------- Accueil ---------- */
+#home{min-height:100%;display:flex;flex-direction:column}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.local{margin-left:auto;font-size:13px;color:#4B6A50;display:flex;align-items:center;gap:6px}
+.home-wrap{display:flex;flex-wrap:wrap;gap:48px;padding:44px 32px;max-width:1280px;width:100%;margin:0 auto}
+.home-left{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.home-left h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1.1}
+.lead{margin:14px 0 0;font-size:17px;line-height:1.6;color:#4A4640;max-width:470px}
+.cadre{display:flex;gap:14px;align-items:flex-start}
+.cadre .n{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600}
+.cadre b{display:block;font-size:15px}.cadre span{font-size:14px;line-height:1.5;color:var(--soft)}
+.recent{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.recent-row{display:flex;align-items:center;gap:8px}
+.recent-open{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 6px;background:none;border:0;text-align:left}
+.recent-open b{display:block;font-size:14px}.recent-open small{display:block;font-size:12px;color:var(--muted)}
+.icon-btn{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--danger);display:flex;align-items:center;justify-content:center}
+.confirm-inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#F6E6E1;font-size:13px;line-height:1.45}
+.home-form{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:22px;padding:32px;border-radius:20px;background:var(--panel);border:1px solid var(--line);box-shadow:0 12px 40px rgba(60,45,25,.08)}
+.home-form fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.home-form legend{font-size:13px;font-weight:600;margin-bottom:10px}
+.ctx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.ctx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ctx-card{min-height:88px;padding:12px;border-radius:14px;text-align:left;background:transparent;border:1px solid var(--line2)}
+.ctx-card[aria-pressed="true"]{background:#fff;border:2px solid var(--terra)}
+.ctx-card b{display:block;font-size:15px}.ctx-card small{display:block;font-size:12px;line-height:1.35;color:var(--soft);margin-top:4px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--sage);flex:none}
+.credit-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:18px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.credit-foot a{color:var(--terra-d)}
+
+/* ---------- Séance ---------- */
+#session{height:100%;display:flex;flex-direction:column}
+.s-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.s-title{flex:1 1 240px;min-width:0}
+.s-title input{width:100%;border:0;background:transparent;font-size:15px;font-weight:600;padding:4px 0}
+.s-title small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;padding:4px;border-radius:999px;background:#EAE2D5}
+.seg button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;font-size:14px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.menu{position:relative}
+.menu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:240px;padding:6px;border-radius:12px;background:#fff;border:1px solid var(--line2);box-shadow:0 16px 40px rgba(0,0,0,.14);display:flex;flex-direction:column}
+.menu-list button{min-height:44px;text-align:left;padding:0 12px;border:0;background:none;border-radius:8px;font-size:14px}
+.menu-list button:hover{background:var(--bg)}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-wrap:wrap;overflow:auto}
+.lib{flex:0 1 236px;min-width:200px;padding:18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px;background:var(--panel);overflow:auto}
+.lib section,.side section{display:flex;flex-direction:column;gap:8px}
+.lib-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:14px;text-align:left}
+.lib-item small{display:block;font-size:12px;color:var(--muted)}
+.kbd{font-size:12px;color:var(--muted);line-height:1.6;display:flex;flex-direction:column}
+.stage{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 20px;overflow:auto}
+.pov{width:100%;max-width:720px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--panel);font-size:14px;line-height:1.5}
+.pov div{flex:1 1 280px}
+.pov .btn{background:var(--panel);color:var(--ink);border-color:var(--panel);font-weight:600}
+#board{width:100%;max-width:min(620px,calc(100vh - 270px));min-width:280px;aspect-ratio:1;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible}
+.fig{cursor:grab;outline:none}
+.fig.dragging{cursor:grabbing}
+.fig,.rot,#boardRot,.lbl{transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .4s}
+.fig.dragging,.fig.dragging .rot,.fig.instant,.fig.instant .rot,.fig.instant .lbl{transition:none}
+.fig:focus-visible .selfocus{stroke:var(--slate);stroke-width:3;opacity:1}
+.lbl{font-size:14px;font-weight:600;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:rgba(251,248,242,.85);stroke-width:4px;stroke-linejoin:round}
+.handle{cursor:alias}.del{cursor:pointer}
+.caption{text-align:center}
+.hint{margin:0;font-size:15px;color:var(--muted);text-align:center}
+.side{flex:0 1 330px;min-width:280px;padding:18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px;background:var(--panel);overflow:auto}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sw{width:32px;height:32px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line2);padding:0}
+.sw[aria-pressed="true"]{border-color:var(--ink)}
+.size[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.guide{padding:14px;border-radius:12px;background:#F1EADF}
+.guide p{margin:0;font-size:14px;line-height:1.45}
+.obs{font-size:13px;line-height:1.45;padding-left:10px;border-left:2px solid var(--line2)}
+.journal div{display:flex;gap:8px;font-size:13px;line-height:1.4}
+.journal time{color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.phr{min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:13px;text-align:left}
+.s-foot{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;padding:12px 20px;border-top:1px solid var(--line);background:var(--panel)}
+.foot-tools{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.cur-step{display:flex;flex-direction:column;gap:6px;min-width:200px}
+.cur-step input,.cur-step select{min-height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:14px}
+.steps{display:flex;gap:10px;margin:0;padding:0;list-style:none;flex:1 1 400px;min-width:0;overflow-x:auto;align-items:stretch}
+.steps li{flex:0 0 186px}
+.step{width:100%;height:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-align:left;background:transparent;border:1px solid var(--line)}
+.step[aria-current="step"]{background:#fff;border:2px solid var(--ink)}
+.step small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.step b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
+.add-step{height:100%;min-height:72px;padding:0 18px;border-radius:12px;border:1.5px dashed #C9B48F;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap}
+
+/* modes */
+body.m-client .lib,body.m-client .side,body.m-client .s-foot,body.m-client .fac-only,
+body.m-pres .lib,body.m-pres .side,body.m-pres .s-foot,body.m-pres .fac-only,body.m-pres .client-only{display:none!important}
+body:not(.m-client) .client-only{display:none!important}
+body:not(.m-pres) .pres-only{display:none!important}
+body.m-client #board{max-width:min(720px,calc(100vh - 200px))}
+body.m-pres{background:#1E2430;color:#F1EAE0}
+body.m-pres .s-head{border-color:#323B4A}
+body.m-pres .seg{background:#2B3445}
+body.m-pres .seg button{color:#D5DBE4}
+body.m-pres .seg button[aria-pressed="true"]{background:#F1EAE0;color:#1E2430}
+body.m-pres #board{max-width:min(780px,calc(100vh - 180px))}
+body.m-pres .lbl{font-size:17px}
+body.m-pres .logo{color:#F1EAE0}
+body.m-pres .undoBtn,body.m-pres .redoBtn{display:none!important}
+body.pov-on #board{max-width:min(560px,calc(100vh - 360px))}
+
+dialog{border:0;border-radius:18px;padding:28px;max-width:480px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(30,36,48,.55)}
+dialog h2{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:12px}
+dialog p{margin:0 0 10px;font-size:15px;line-height:1.55}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--panel);padding:12px 18px;border-radius:12px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+#report{display:none}
+@media print{
+  body>*:not(#report){display:none!important}
+  #report{display:block;color:#000;font-family:var(--sans);font-size:11pt}
+  #report h1{font-family:var(--serif);font-size:22pt;margin-bottom:6pt}
+  #report .rstep{display:flex;gap:14pt;align-items:flex-start;break-inside:avoid;margin:10pt 0;padding-top:10pt;border-top:1px solid #ccc}
+  #report svg{width:150pt;height:150pt;flex:none}
+  @page{margin:16mm}
+}
+@media (prefers-reduced-motion:reduce){
+  .fig,.rot,#boardRot,.lbl{transition:none!important}
+}
+@media (max-width:900px){
+  .lib,.side{flex:1 1 100%;border:0;border-top:1px solid var(--line)}
+  .lib{order:3}.side{order:2}.stage{order:1}
+}
+</style>
+</head>
+<body class="m-fac">
+
+<!-- ================= ACCUEIL ================= -->
+<div id="home">
+  <header class="topbar">
+    <span class="logo"><img src="logo-iagora.png" alt="IAgora" width="44" height="40" style="display:block">Constellation</span>
+    <span class="local"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Vos données restent sur cet appareil</span>
+  </header>
+  <div class="home-wrap">
+    <section class="home-left">
+      <div>
+        <h1>Préparer la séance</h1>
+        <p class="lead">Une planche calme pour représenter un système (une famille, une équipe, une décision) et garder la trace du chemin parcouru.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="cadre"><span class="n" style="background:#E9DCCB;color:#8E3F27">1</span><div><b>Un outil d'accompagnement</b><span>Ce n'est ni un dispositif médical ni une thérapie en soi. Le cadre est posé par le facilitateur.</span></div></div>
+        <div class="cadre"><span class="n" style="background:#DFE7DE;color:#3F5A44">2</span><div><b>Rien n'est interprété à votre place</b><span>L'outil montre des distances et des regards. Le sens vient de ce que vous ressentez.</span></div></div>
+        <div class="cadre"><span class="n" style="background:#DCE3EC;color:#3B5573">3</span><div><b>Confidentiel par construction</b><span>Pas de compte, rien n'est envoyé en ligne. Exportez la séance pour l'archiver, effacez-la quand vous voulez.</span></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <h2 class="cap">Reprendre une séance</h2>
+        <div id="recentList" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div class="row">
+          <button type="button" class="btn" id="importBtn" style="border-style:dashed;background:transparent">Importer un fichier de séance (.json)</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <button type="button" id="clearAllBtn" style="align-self:flex-start;min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--danger);font-size:14px;text-decoration:underline">Effacer toutes les séances de cet appareil</button>
+        <div id="clearAllConfirm" class="confirm-inline" role="alert" hidden>
+          <span style="flex:1 1 220px"><strong>Tout effacer ?</strong> Toutes les séances, notes et journaux enregistrés sur cet appareil seront supprimés définitivement. Exportez d'abord ce que vous voulez garder.</span>
+          <button type="button" class="btn sm" id="clearAllNo">Annuler</button>
+          <button type="button" class="btn sm danger-fill" id="clearAllYes">Tout effacer définitivement</button>
+        </div>
+      </div>
+    </section>
+
+    <form class="home-form" id="newForm" novalidate>
+      <fieldset>
+        <legend>Contexte</legend>
+        <div class="ctx-grid" id="ctxGrid"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Point de départ</legend>
+        <div class="row" id="modelRow"></div>
+        <p id="modelHint" style="margin:0;font-size:13px;color:var(--muted)"></p>
+      </fieldset>
+      <label class="field">Titre de la séance
+        <input id="fTitle" placeholder="Par exemple : Séance du 18 décembre">
+      </label>
+      <label class="field">Question du client
+        <textarea id="fQuestion" rows="2" placeholder="Dans ses mots, par exemple : « Pourquoi je n'arrive pas à trouver ma place ? »"></textarea>
+      </label>
+      <label class="field">Ce qui serait un bon résultat
+        <input id="fGoal" placeholder="Facultatif">
+      </label>
+      <label class="check"><input type="checkbox" id="fAgree"><span>Le cadre a été expliqué au client et il l'accepte : outil d'accompagnement, pas de diagnostic, il peut arrêter à tout moment.</span></label>
+      <div class="row" style="gap:12px">
+        <button type="submit" class="btn primary big" id="startBtn" disabled>Commencer la séance</button>
+        <span id="startHint" style="font-size:13px;color:var(--muted)">Cochez le cadre pour commencer.</span>
+      </div>
+    </form>
+  </div>
+  <footer class="credit-foot">
+    <img src="logo-iagora.png" alt="" width="34" height="31">
+    <span>Constellation — créé par <strong>Jean-François Thiriet</strong> · <a href="https://www.jfthiriet.fr" target="_blank" rel="noopener">www.jfthiriet.fr</a> · IAgora</span>
+  </footer>
+</div>
+
+<!-- ================= SÉANCE ================= -->
+<div id="session" hidden>
+  <header class="s-head">
+    <button type="button" class="logo" id="homeBtn" aria-label="Retour aux séances" title="Retour aux séances"><img src="logo-iagora.png" alt="" width="38" height="34" style="display:block"><span class="fac-only">Constellation</span></button>
+    <div class="s-title fac-only">
+      <label class="sr" for="sTitle">Titre de la séance</label>
+      <input id="sTitle">
+      <small id="sMeta"></small>
+    </div>
+    <p class="client-only" style="margin:0;font-size:16px;flex:1 1 280px">Placez les figures comme vous les ressentez. Il n'y a pas de bonne ou de mauvaise place.</p>
+    <div class="pres-only" style="flex:1"></div>
+    <div class="seg" role="group" aria-label="Mode d'affichage">
+      <button type="button" data-mode="fac" aria-pressed="true">Facilitateur</button>
+      <button type="button" data-mode="client" aria-pressed="false">Client</button>
+      <button type="button" data-mode="pres" aria-pressed="false">Présentation</button>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn undoBtn" title="Ctrl/⌘ + Z">↶ Revenir en arrière</button>
+      <button type="button" class="btn redoBtn" title="Ctrl/⌘ + Maj + Z">↷ Rétablir</button>
+      <button type="button" class="btn primary fac-only freezeBtn">Figer l'étape</button>
+      <div class="menu fac-only">
+        <button type="button" class="btn" id="exportBtn" aria-haspopup="true" aria-expanded="false">Exporter ▾</button>
+        <div class="menu-list" id="exportMenu" hidden>
+          <button type="button" data-export="json">Fichier de séance (.json)</button>
+          <button type="button" data-export="json-anon">Fichier anonymisé (.json)</button>
+          <button type="button" data-export="png">Image de l'étape (.png)</button>
+          <button type="button" data-export="print">Compte rendu (imprimer / PDF)</button>
+        </div>
+      </div>
+      <button type="button" class="btn danger fac-only" id="clearBtn">Effacer la séance…</button>
+      <button type="button" class="btn sage big client-only" id="doneBtn">J'ai terminé</button>
+    </div>
+  </header>
+
+  <div class="s-body">
+    <aside class="lib" aria-label="Bibliothèque">
+      <section>
+        <h2 class="cap">Contexte</h2>
+        <div class="row" id="ctxChips"></div>
+      </section>
+      <section>
+        <h2 class="cap">Ajouter une figure</h2>
+        <div id="libList" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+      <section class="kbd">
+        <h2 class="cap" style="margin-bottom:4px">Clavier</h2>
+        <span>Ctrl/⌘ + Z : revenir en arrière</span>
+        <span>Ctrl/⌘ + Maj + Z : rétablir</span>
+        <span>Tab : choisir une figure</span>
+        <span>Flèches : déplacer (Alt : finement)</span>
+        <span>[ et ] : tourner</span>
+        <span>Suppr : retirer de l'étape</span>
+        <span>Entrée : renommer</span>
+      </section>
+      <section class="kbd" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--line)">
+        <span>Créé par <strong style="color:var(--ink)">Jean-François Thiriet</strong></span>
+        <a href="https://www.jfthiriet.fr" target="_blank" rel="noopener" style="color:var(--terra-d)">www.jfthiriet.fr</a>
+        <span>IAgora</span>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <div class="pov" id="povBar" role="status" hidden>
+        <div><strong id="povTitle"></strong><br><span id="povText"></span></div>
+        <button type="button" class="btn" id="povExit">Vue d'ensemble</button>
+      </div>
+      <svg id="board" viewBox="0 0 600 600" role="application" aria-label="Planche de constellation" aria-describedby="liveText">
+        <g id="boardRot" style="transform-origin:300px 300px">
+          <circle cx="300" cy="300" r="296" fill="#EFE6D6"/>
+          <circle cx="300" cy="300" r="274" fill="none" stroke="#C9B48F" stroke-width="1.5" stroke-dasharray="4 8"/>
+          <circle cx="300" cy="300" r="252" fill="#E7D5B5" stroke="#CDB68C" stroke-width="2"/>
+          <g id="rings"><circle cx="300" cy="300" r="84" fill="none" stroke="#D6C29E"/><circle cx="300" cy="300" r="168" fill="none" stroke="#D6C29E"/></g>
+          <text id="outLabel" x="300" y="588" text-anchor="middle" font-size="12" fill="#6B655C" style="transform-origin:300px 300px">hors du système</text>
+          <g id="ghosts"></g>
+          <g id="figs"></g>
+        </g>
+      </svg>
+      <div class="sr" aria-live="polite" id="liveText"></div>
+      <div class="caption pres-only">
+        <div id="presStep" style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#B9C2CF"></div>
+        <div id="presTitle" style="font-family:var(--serif);font-size:30px;margin-top:4px"></div>
+      </div>
+      <p class="hint client-only">Glissez une figure pour la déplacer · tirez la petite poignée pour la tourner · touchez × pour la retirer</p>
+      <div class="row client-only" style="justify-content:center">
+        <button type="button" class="btn big undoBtn">↶ Revenir en arrière</button>
+        <button type="button" class="btn big redoBtn">↷ Rétablir</button>
+      </div>
+    </main>
+
+    <aside class="side" aria-label="Panneau du facilitateur">
+      <section id="selPanel"></section>
+      <section class="guide">
+        <h2 class="cap" id="guideTitle"></h2>
+        <div id="guideList" style="display:flex;flex-direction:column;gap:8px"></div>
+      </section>
+      <section>
+        <div class="row" style="justify-content:space-between">
+          <h2 class="cap">Observations factuelles</h2>
+          <button type="button" class="btn sm" id="obsBtn" aria-pressed="false">Afficher</button>
+        </div>
+        <div id="obsList" style="display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-size:12px;line-height:1.45;color:var(--muted)">Désactivées par défaut. Calculées depuis la géométrie, posées en questions, jamais interprétées.</p></div>
+      </section>
+      <section>
+        <h2 class="cap" id="phrTitle"></h2>
+        <div class="row" id="phrList"></div>
+        <div class="row">
+          <label class="sr" for="phrNew">Ajouter une phrase</label>
+          <input id="phrNew" placeholder="Ajouter une phrase…" style="flex:1;min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:13px">
+          <button type="button" class="btn sm" id="phrAdd">Ajouter</button>
+        </div>
+      </section>
+      <section>
+        <h2 class="cap">Journal</h2>
+        <div class="journal" id="journal" style="display:flex;flex-direction:column;gap:6px"></div>
+        <label class="field" style="font-weight:400">
+          <span class="sr">Ajouter une note au journal</span>
+          <input id="jNew" placeholder="Noter ce qui se passe… (Entrée)" style="min-height:38px;font-size:13px">
+        </label>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="s-foot" aria-label="Étapes de la séance">
+    <div class="foot-tools">
+      <button type="button" class="btn dark sm" id="playBtn">▶ Lire le chemin</button>
+      <button type="button" class="btn sm" id="ghostBtn" aria-pressed="false">Comparer à l'image initiale</button>
+      <button type="button" class="btn sm danger" id="delStepBtn">Supprimer cette étape</button>
+    </div>
+    <div class="cur-step">
+      <label class="cap" for="stepTitle">Étape courante</label>
+      <input id="stepTitle">
+      <label class="sr" for="stepType">Type d'étape</label>
+      <select id="stepType"><option>Image initiale</option><option>Intervention</option><option>Image de solution</option></select>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <button type="button" class="add-step freezeBtn">+ Figer l'étape</button>
+  </footer>
+</div>
+
+<dialog id="clearDlg" aria-labelledby="clearT">
+  <h2 id="clearT">Effacer cette séance ?</h2>
+  <p>Les figures, les étapes, les notes de ressenti et le journal seront supprimés de cet appareil. Cette action est définitive : aucune copie n'existe en ligne.</p>
+  <p style="font-size:13px;color:var(--muted)">Pour garder une trace, exportez la séance avant de l'effacer.</p>
+  <div class="dlg-actions">
+    <button type="button" class="btn sm" value="cancel" id="clearNo">Annuler</button>
+    <button type="button" class="btn sm" id="clearExport">Exporter d'abord</button>
+    <button type="button" class="btn sm danger-fill" id="clearYes">Effacer définitivement</button>
+  </div>
+</dialog>
+
+<div id="report" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* =========================================================
+   Constellation — planche systémique numérique
+   Tout reste dans le navigateur (localStorage). Aucune requête réseau.
+   ========================================================= */
+const SCHEMA = 1;
+const LS_INDEX = 'constellation.index', LS_PREFIX = 'constellation.s.';
+const SIZES = { S: 18, M: 24, L: 30 };
+const COLORS = [['#B8583A', 'Terre cuite'], ['#4F6D8F', 'Bleu ardoise'], ['#5E7A63', 'Sauge'], ['#B08A2E', 'Ocre'], ['#7D5A7A', 'Prune'], ['#55504A', 'Anthracite']];
+const CTX = [['Famille', 'lignée, fratrie, couple'], ['Organisation', 'équipe, direction, projet'], ['Décision', 'options, tétralemme'], ['Libre', 'planche vide']];
+const PHRASES = {
+  'Famille': ['Je te vois.', 'Tu fais partie de la famille.', 'Je te laisse ce qui est à toi.', 'Merci pour la vie.', 'Tu es le grand, je suis le petit.'],
+  'Organisation': ['Je reconnais ce que tu as construit.', 'Ta contribution a sa place.', 'Je prends ma place.', 'Tu es parti, et tu as compté.', 'J’étais là avant, tu arrives après.'],
+  'Décision': ['Je te regarde, et je choisis.', 'Je laisse partir cette option.', 'Il y a encore autre chose.'],
+  'Libre': ['Je te vois.', 'Merci.', 'Je prends ce qui est à moi.']
+};
+const QUESTIONS = {
+  'Image initiale': ['Comment te sens-tu à cette place ?', 'Qui vois-tu en premier ?', 'Qui manque ?', 'Qu’est-ce qui attire ton regard ?'],
+  'Intervention': ['Qu’est-ce qui change, maintenant ?', 'Est-ce mieux, moins bien, ou simplement différent ?', 'Qui réagit à ce mouvement ?'],
+  'Image de solution': ['Qu’est-ce qui te fait du bien ici ?', 'Quelle phrase voudrais-tu dire ?', 'Que vas-tu emporter avec toi ?']
+};
+const TYPE_COLOR = { 'Image initiale': '#3F5D80', 'Intervention': '#8E5A16', 'Image de solution': '#4B6A50' };
+const LIB = [
+  { kind: 'adult', label: 'Adulte', hint: 'une personne', color: '#4F6D8F', size: 'M' },
+  { kind: 'child', label: 'Enfant', hint: 'plus petit', color: '#B08A2E', size: 'S' },
+  { kind: 'abstract', label: 'Élément abstrait', hint: 'objectif, obstacle, ressource…', color: '#7D5A7A', size: 'S', name: 'Élément' },
+  { kind: 'group', label: 'Groupe', hint: 'une équipe, une fratrie', color: '#5E7A63', size: 'M' }
+];
+// Modèles : [libellé, description, figures [label, kind, color, size, out?]]
+const P = (label, kind, color, size, out) => ({ label, kind, color: color || '#4F6D8F', size: size || 'M', out: !!out });
+const MODELS = {
+  'Famille': [
+    ['Planche vide', 'Seulement le Focus.', []],
+    ['Famille d’origine', 'Focus, mère, père, fratrie, et une place « membre oublié » hors du système.', [P('Mère', 'adult', '#7D5A7A'), P('Père', 'adult', '#4F6D8F'), P('Frère / sœur', 'adult', '#B08A2E'), P('Membre oublié', 'adult', '#55504A', 'M', true)]],
+    ['Couple', 'Focus, partenaire, ce qui nous relie.', [P('Partenaire', 'adult', '#4F6D8F'), P('Le lien', 'abstract', '#7D5A7A', 'S')]]
+  ],
+  'Organisation': [
+    ['Planche vide', 'Seulement le Focus.', []],
+    ['Équipe', 'Dirigeant, trois membres, client, mission.', [P('Dirigeant', 'adult', '#4F6D8F'), P('Membre 1', 'adult', '#5E7A63'), P('Membre 2', 'adult', '#5E7A63'), P('Membre 3', 'adult', '#5E7A63'), P('Client', 'adult', '#B08A2E'), P('Mission', 'abstract', '#7D5A7A', 'S')]],
+    ['Problème / objectif', 'Focus, objectif, obstacle, ressource.', [P('Objectif', 'abstract', '#5E7A63', 'S'), P('Obstacle', 'abstract', '#55504A', 'S'), P('Ressource', 'abstract', '#B08A2E', 'S')]]
+  ],
+  'Décision': [
+    ['Tétralemme', 'L’un, l’autre, les deux, aucun des deux, et « tout autre chose ».', [P('L’un', 'abstract', '#4F6D8F', 'S'), P('L’autre', 'abstract', '#B08A2E', 'S'), P('Les deux', 'abstract', '#5E7A63', 'S'), P('Aucun des deux', 'abstract', '#55504A', 'S'), P('Tout autre chose', 'abstract', '#7D5A7A', 'S')]],
+    ['Deux options', 'Focus, option A, option B, ce qui compte vraiment.', [P('Option A', 'abstract', '#4F6D8F', 'S'), P('Option B', 'abstract', '#B08A2E', 'S'), P('Ce qui compte vraiment', 'abstract', '#5E7A63', 'S')]]
+  ],
+  'Libre': [['Planche vide', 'Seulement le Focus.', []]]
+};
+
+/* ---------- utilitaires ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hhmm = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const norm = (a) => ((Math.round(a) % 360) + 360) % 360;
+const dist = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
+const inside = (p) => Math.hypot(p[0] - 300, p[1] - 300) <= 252;
+function angleTo(p, q) {
+  const dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || 1, a = p[2] * Math.PI / 180;
+  return Math.acos(Math.max(-1, Math.min(1, (dx * Math.sin(a) - dy * Math.cos(a)) / d))) * 180 / Math.PI;
+}
+function bodyPath(kind, r) {
+  if (kind === 'abstract') { const k = r * 0.92, c = 6; return `M${-k} ${-k + c}Q${-k} ${-k} ${-k + c} ${-k}L${k - c} ${-k}Q${k} ${-k} ${k} ${-k + c}L${k} ${k - c}Q${k} ${k} ${k - c} ${k}L${-k + c} ${k}Q${-k} ${k} ${-k} ${k - c}Z`; }
+  return `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+}
+const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
+function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+const slug = (s) => (s || 'seance').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'seance';
+
+/* ---------- stockage local ---------- */
+const store = {
+  index() { try { return JSON.parse(localStorage.getItem(LS_INDEX)) || []; } catch (e) { return []; } },
+  setIndex(ix) { localStorage.setItem(LS_INDEX, JSON.stringify(ix)); },
+  load(id) { try { return JSON.parse(localStorage.getItem(LS_PREFIX + id)); } catch (e) { return null; } },
+  save(s) {
+    s.updated = Date.now();
+    try {
+      localStorage.setItem(LS_PREFIX + s.id, JSON.stringify(s));
+      const ix = this.index().filter((x) => x.id !== s.id);
+      ix.unshift({ id: s.id, title: s.title, ctx: s.ctx, steps: s.steps.length, updated: s.updated });
+      this.setIndex(ix);
+    } catch (e) { toast('Espace de stockage plein : exportez puis effacez d’anciennes séances.'); }
+  },
+  remove(id) { localStorage.removeItem(LS_PREFIX + id); this.setIndex(this.index().filter((x) => x.id !== id)); },
+  clearAll() { this.index().forEach((x) => localStorage.removeItem(LS_PREFIX + x.id)); Object.keys(localStorage).filter((k) => k.startsWith('constellation.')).forEach((k) => localStorage.removeItem(k)); }
+};
+
+/* ---------- état ---------- */
+let S = null;            // séance courante
+const ui = { mode: 'fac', sel: null, pov: null, ghost: false, obs: false, cone: {}, drag: null, rot: null, playing: null, startPos: null, futSave: null };
+let hist = [], fut = [];
+let saveTimer = null;
+function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(() => { if (S) store.save(S); }, 300); }
+const cur = () => S.steps[S.idx].pos;
+const figById = (id) => S.figs.find((f) => f.id === id);
+function snap() { fut = []; hist.push(clone({ figs: S.figs, steps: S.steps, idx: S.idx })); if (hist.length > 200) hist.shift(); }
+function restore(h) { S.figs = h.figs; S.steps = h.steps; S.idx = Math.min(h.idx, S.steps.length - 1); ui.pov = null; if (ui.sel && !figById(ui.sel)) ui.sel = null; renderAll(); scheduleSave(); }
+function undo() { const h = hist.pop(); if (!h) return; fut.push(clone({ figs: S.figs, steps: S.steps, idx: S.idx })); restore(h); }
+function redo() { const h = fut.pop(); if (!h) return; hist.push(clone({ figs: S.figs, steps: S.steps, idx: S.idx })); restore(h); }
+function log(s) { S.journal.unshift({ t: hhmm(), s }); if (S.journal.length > 300) S.journal.length = 300; renderJournal(); scheduleSave(); }
+
+function newSession(ctx, modelIdx, title, question, goal) {
+  const model = MODELS[ctx][modelIdx] || MODELS[ctx][0];
+  const figs = [{ id: 'focus', label: 'Moi', kind: 'focus', color: '#B8583A', size: 'L' }];
+  const pos = { focus: [300, 400, 0] };
+  const items = model[2], inner = items.filter((x) => !x.out);
+  inner.forEach((it, i) => {
+    const id = uid(), n = inner.length, a = (-150 + (n === 1 ? 150 : (300 / (n - 1)) * i)) * Math.PI / 180;
+    figs.push({ id, label: it.label, kind: it.kind, color: it.color, size: it.size });
+    const x = 300 + Math.sin(a) * 150, y = 300 - Math.cos(a) * 150 + 30;
+    pos[id] = [Math.round(x), Math.round(y), norm(Math.atan2(300 - x, -(330 - y)) * 180 / Math.PI)];
+  });
+  items.filter((x) => x.out).forEach((it, i) => { const id = uid(); figs.push({ id, label: it.label, kind: it.kind, color: it.color, size: it.size }); const a = (135 + i * 20) * Math.PI / 180; pos[id] = [Math.round(300 + Math.cos(a) * 274), Math.round(300 + Math.sin(a) * 274), 315]; });
+  const d = new Date();
+  return {
+    v: SCHEMA, id: uid(), created: Date.now(), updated: Date.now(),
+    title: title || ('Séance du ' + d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })),
+    ctx, question: question || '', goal: goal || '', agreed: true,
+    phrases: clone(PHRASES[ctx] || []),
+    figs, idx: 0, steps: [{ type: 'Image initiale', title: 'Image initiale', pos }],
+    notes: {}, journal: [{ t: hhmm(), s: 'Séance ouverte · modèle « ' + model[0] + ' »' }]
+  };
+}
+function validSession(s) {
+  return s && typeof s === 'object' && Array.isArray(s.figs) && Array.isArray(s.steps) && s.steps.length && s.steps.every((st) => st && typeof st.pos === 'object');
+}
+
+/* =================== ACCUEIL =================== */
+const home = { ctx: 'Organisation', model: 1, confirmId: null };
+function renderHome() {
+  $('#ctxGrid').innerHTML = CTX.map(([c, h]) => `<button type="button" class="ctx-card" data-ctx="${c}" aria-pressed="${home.ctx === c}"><b>${c}</b><small>${h}</small></button>`).join('');
+  const ms = MODELS[home.ctx]; home.model = Math.min(home.model, ms.length - 1);
+  $('#modelRow').innerHTML = ms.map((m, i) => `<button type="button" class="pill" data-model="${i}" aria-pressed="${i === home.model}" style="min-height:44px;padding:0 16px;font-size:14px">${esc(m[0])}</button>`).join('');
+  $('#modelHint').textContent = ms[home.model][1];
+  const ix = store.index();
+  $('#recentList').innerHTML = ix.length ? ix.slice(0, 12).map((x) => `
+    <div class="recent">
+      <div class="recent-row">
+        <button type="button" class="recent-open" data-open="${x.id}"><span style="flex:1;min-width:0"><b>${esc(x.title)}</b><small>${esc(x.ctx)} · ${x.steps} étape${x.steps > 1 ? 's' : ''} · modifiée ${ago(x.updated)}</small></span><span style="font-size:13px;color:var(--terra-d)">Ouvrir →</span></button>
+        <button type="button" class="icon-btn" data-askdel="${x.id}" aria-label="Supprimer ${esc(x.title)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>
+      ${home.confirmId === x.id ? `<div class="confirm-inline" role="alert"><span style="flex:1 1 200px">Supprimer définitivement cette séance de cet appareil ? Rien n'est conservé en ligne.</span><button type="button" class="btn sm" data-nodel>Annuler</button><button type="button" class="btn sm danger-fill" data-del="${x.id}">Supprimer</button></div>` : ''}
+    </div>`).join('') : '<p style="margin:0;font-size:14px;color:var(--muted)">Aucune séance enregistrée sur cet appareil.</p>';
+  $('#clearAllBtn').hidden = !ix.length;
+  const ok = $('#fAgree').checked;
+  $('#startBtn').disabled = !ok;
+  $('#startHint').textContent = ok ? 'Le client pourra placer ses figures en mode Client.' : 'Cochez le cadre pour commencer.';
+}
+function ago(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  if (m < 1) return 'à l’instant'; if (m < 60) return 'il y a ' + m + ' min';
+  const h = Math.round(m / 60); if (h < 24) return 'il y a ' + h + ' h';
+  const d = Math.round(h / 24); return d < 14 ? 'il y a ' + d + ' jour' + (d > 1 ? 's' : '') : 'le ' + new Date(t).toLocaleDateString('fr-FR');
+}
+function showHome() {
+  S = null; ui.pov = null; ui.playing && clearTimeout(ui.playing);
+  document.body.className = 'm-fac';
+  $('#session').hidden = true; $('#home').hidden = false; window.scrollTo(0, 0); renderHome();
+}
+function openSession(s) {
+  S = s; if (!S.phrases) S.phrases = clone(PHRASES[S.ctx] || []); if (!S.notes) S.notes = {}; if (!S.journal) S.journal = [];
+  S.idx = Math.min(S.idx || 0, S.steps.length - 1);
+  hist = []; fut = []; ui.sel = S.figs[0] ? S.figs[0].id : null; ui.pov = null; ui.ghost = false; ui.cone = {};
+  $('#home').hidden = true; $('#session').hidden = false; window.scrollTo(0, 0); setMode('fac'); renderAll(); store.save(S);
+  figEls.clear(); $('#figs').innerHTML = ''; renderBoard(true);
+}
+
+$('#ctxGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-ctx]'); if (!b) return; home.ctx = b.dataset.ctx; home.model = home.ctx === 'Organisation' ? 1 : 0; renderHome(); });
+$('#modelRow').addEventListener('click', (e) => { const b = e.target.closest('[data-model]'); if (!b) return; home.model = +b.dataset.model; renderHome(); });
+$('#fAgree').addEventListener('change', renderHome);
+$('#newForm').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!$('#fAgree').checked) return;
+  openSession(newSession(home.ctx, home.model, $('#fTitle').value.trim(), $('#fQuestion').value.trim(), $('#fGoal').value.trim()));
+  $('#fTitle').value = ''; $('#fQuestion').value = ''; $('#fGoal').value = ''; $('#fAgree').checked = false;
+});
+$('#recentList').addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'), a = e.target.closest('[data-askdel]'), d = e.target.closest('[data-del]'), n = e.target.closest('[data-nodel]');
+  if (o) { const s = store.load(o.dataset.open); if (validSession(s)) openSession(s); else toast('Cette séance est illisible.'); }
+  if (a) { home.confirmId = a.dataset.askdel; $('#clearAllConfirm').hidden = true; renderHome(); }
+  if (n) { home.confirmId = null; renderHome(); }
+  if (d) { store.remove(d.dataset.del); home.confirmId = null; renderHome(); toast('Séance supprimée de cet appareil.'); }
+});
+$('#clearAllBtn').addEventListener('click', () => { home.confirmId = null; renderHome(); $('#clearAllConfirm').hidden = false; });
+$('#clearAllNo').addEventListener('click', () => { $('#clearAllConfirm').hidden = true; });
+$('#clearAllYes').addEventListener('click', () => { store.clearAll(); $('#clearAllConfirm').hidden = true; renderHome(); toast('Toutes les séances ont été effacées de cet appareil.'); });
+$('#importBtn').addEventListener('click', () => $('#importFile').click());
+$('#importFile').addEventListener('change', async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const s = JSON.parse(await f.text());
+    if (!validSession(s)) throw new Error('format');
+    s.id = uid(); s.title = (s.title || 'Séance importée'); s.ctx = CTX.some((c) => c[0] === s.ctx) ? s.ctx : 'Libre';
+    openSession(s); toast('Séance importée.');
+  } catch (err) { toast('Fichier non reconnu : ce n’est pas un fichier de séance Constellation.'); }
+});
+
+/* =================== SÉANCE : RENDU =================== */
+const svg = $('#board'), boardRot = $('#boardRot'), figsG = $('#figs');
+const NS = 'http://www.w3.org/2000/svg';
+const figEls = new Map();
+
+function setMode(m) {
+  ui.mode = m; document.body.className = 'm-' + m; ui.pov = m === 'pres' ? null : ui.pov;
+  $$('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  if (S) { renderBoard(); renderPov(); }
+}
+function renderAll() { renderHead(); renderLib(); renderBoard(); renderPov(); renderSide(); renderSteps(); renderPres(); renderUndo(); }
+function renderHead() {
+  if (document.activeElement !== $('#sTitle')) $('#sTitle').value = S.title;
+  $('#sMeta').textContent = S.ctx + (S.question ? ' · « ' + S.question + ' »' : '') + ' · Enregistré sur cet appareil';
+}
+function renderUndo() { $$('.undoBtn').forEach((b) => { b.disabled = !hist.length; }); $$('.redoBtn').forEach((b) => { b.disabled = !fut.length; }); }
+function renderLib() {
+  $('#ctxChips').innerHTML = CTX.map(([c]) => `<button type="button" class="pill" data-sctx="${c}" aria-pressed="${S.ctx === c}">${c}</button>`).join('');
+  $('#libList').innerHTML = LIB.map((l, i) => `<button type="button" class="lib-item" data-add="${i}"><svg width="26" height="26" viewBox="-14 -14 28 28" aria-hidden="true"><path d="${bodyPath(l.kind, l.kind === 'child' ? 7 : l.kind === 'abstract' ? 9 : 10)}" fill="${l.color}"/><path d="M-4 -9L0 -14L4 -9Z" fill="${l.color}"/></svg><span><span style="display:block">${l.label}</span><small>${l.hint}</small></span></button>`).join('');
+}
+
+function figInner(f, isSel, showCone) {
+  const r = SIZES[f.size] || 24;
+  let h = '';
+  if (showCone) h += `<path d="M0 0L-156 -156A220 220 0 0 1 156 -156Z" fill="${f.color}" opacity=".14"/>`;
+  h += `<circle cx="0" cy="5" r="${r}" fill="#000" opacity=".12"/>`;
+  h += `<circle class="selfocus" cx="0" cy="0" r="${r + 8}" fill="none" stroke="#2B2A28" stroke-width="2" stroke-dasharray="5 4" opacity="${isSel ? 1 : 0}"/>`;
+  h += `<path d="M-8 ${-r + 4}L0 ${-r - 12}L8 ${-r + 4}Z" fill="${f.color}"/>`;
+  h += `<path d="${bodyPath(f.kind, r)}" fill="${f.color}"/>`;
+  if (f.kind === 'focus') h += `<circle cx="0" cy="0" r="${r - 8}" fill="none" stroke="#FBF8F2" stroke-width="3"/>`;
+  if (f.kind === 'group') h += `<circle cx="-7" cy="3" r="3.5" fill="#FBF8F2"/><circle cx="7" cy="3" r="3.5" fill="#FBF8F2"/><circle cx="0" cy="-7" r="3.5" fill="#FBF8F2"/>`;
+  if (isSel && !ui.pov && ui.mode !== 'pres') {
+    h += `<line x1="0" y1="${-r - 12}" x2="0" y2="${-r - 34}" stroke="#2B2A28" stroke-width="2"/>`;
+    h += `<g class="handle" data-handle="1"><circle cx="0" cy="${-r - 34}" r="14" fill="#FBF8F2" stroke="#2B2A28" stroke-width="2"/><path d="M-5 ${-r - 36}A6 6 0 1 1 5 ${-r - 36}" fill="none" stroke="#2B2A28" stroke-width="1.8"/></g>`;
+  }
+  return h;
+}
+function renderBoard(instant) {
+  if (!S) return;
+  const pos = cur(), povDeg = ui.pov && pos[ui.pov] ? pos[ui.pov][2] : 0;
+  boardRot.style.transform = `rotate(${-povDeg}deg)`;
+  $('#outLabel').style.transform = `rotate(${povDeg}deg)`;
+  const present = new Set();
+  S.figs.forEach((f) => {
+    const p = pos[f.id]; if (!p) return; present.add(f.id);
+    let g = figEls.get(f.id);
+    if (!g) {
+      g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'fig instant'); g.setAttribute('tabindex', '0'); g.dataset.id = f.id;
+      const rot = document.createElementNS(NS, 'g'); rot.setAttribute('class', 'rot');
+      const del = document.createElementNS(NS, 'g'); del.setAttribute('class', 'del'); del.dataset.del = '1';
+      const lbl = document.createElementNS(NS, 'text'); lbl.setAttribute('class', 'lbl'); lbl.setAttribute('text-anchor', 'middle');
+      g.append(rot, del, lbl); figsG.appendChild(g); figEls.set(f.id, g);
+      requestAnimationFrame(() => requestAnimationFrame(() => g.classList.remove('instant')));
+    } else if (instant) { g.classList.add('instant'); requestAnimationFrame(() => requestAnimationFrame(() => g.classList.remove('instant'))); }
+    const r = SIZES[f.size] || 24, isSel = ui.sel === f.id && ui.mode !== 'pres';
+    const out = !inside(p), hidden = ui.pov && f.id !== ui.pov && pos[ui.pov] && angleTo(pos[ui.pov], p) > 45;
+    g.style.transform = `translate(${p[0]}px, ${p[1]}px)`;
+    g.style.opacity = (out || hidden) ? 0.4 : 1;
+    g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', `${f.label}${out ? ', hors du système' : ''}, orientation ${norm(p[2])} degrés${isSel ? ', sélectionnée' : ''}`);
+    const rot = g.children[0], del = g.children[1], lbl = g.children[2];
+    rot.style.transform = `rotate(${p[2]}deg)`;
+    rot.innerHTML = figInner(f, isSel, !!ui.cone[f.id] || ui.pov === f.id);
+    const showDel = isSel && !ui.pov && ui.mode !== 'pres';
+    const k = Math.round(r * 0.78 + 10);
+    del.innerHTML = showDel ? `<title>Retirer de cette étape</title><circle cx="${k}" cy="${-k}" r="13" fill="#9E3B2A" stroke="#FBF8F2" stroke-width="2.5"/><path d="M${k - 4.5} ${-k - 4.5}L${k + 4.5} ${-k + 4.5}M${k + 4.5} ${-k - 4.5}L${k - 4.5} ${-k + 4.5}" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>` : '';
+    lbl.setAttribute('y', r + 20); lbl.textContent = f.label; lbl.style.transform = `rotate(${povDeg}deg)`;
+  });
+  figEls.forEach((g, id) => { if (!present.has(id)) { g.remove(); figEls.delete(id); } });
+  // ordre d'empilement : la sélection au-dessus
+  if (ui.sel && figEls.get(ui.sel) && figsG.lastChild !== figEls.get(ui.sel) && !ui.drag && !ui.rot) {
+    const a = document.activeElement; figsG.appendChild(figEls.get(ui.sel)); if (a && a === figEls.get(ui.sel)) a.focus();
+  }
+  // fantômes
+  const g0 = S.steps[0].pos;
+  $('#ghosts').innerHTML = ui.ghost && S.idx > 0 ? S.figs.filter((f) => g0[f.id]).map((f) => `<circle cx="${g0[f.id][0]}" cy="${g0[f.id][1]}" r="${SIZES[f.size] || 24}" fill="none" stroke="#6B655C" stroke-width="1.5" stroke-dasharray="3 4" opacity=".75"/>`).join('') : '';
+  live();
+}
+function moveFigEl(id) { const g = figEls.get(id), p = cur()[id]; if (!g || !p) return; g.style.transform = `translate(${p[0]}px, ${p[1]}px)`; g.children[0].style.transform = `rotate(${p[2]}deg)`; g.style.opacity = inside(p) ? 1 : 0.4; }
+function live() {
+  const f = ui.sel && figById(ui.sel), pos = cur();
+  if (!f || !pos[f.id]) { $('#liveText').textContent = ''; return; }
+  const p = pos[f.id], fp = pos.focus;
+  const sees = S.figs.filter((o) => o.id !== f.id && pos[o.id] && angleTo(p, pos[o.id]) <= 45).map((o) => o.label);
+  $('#liveText').textContent = `${f.label}${inside(p) ? '' : ', hors du système'}` + (fp && f.id !== 'focus' ? `, à ${Math.round(dist(p, fp) / 40)} pas du Focus` : '') + `. Regarde vers : ${sees.join(', ') || 'personne'}.`;
+}
+function renderPov() {
+  const pos = cur(), bar = $('#povBar');
+  document.body.classList.toggle('pov-on', !!(ui.pov && pos[ui.pov]));
+  if (!ui.pov || !pos[ui.pov]) { bar.hidden = true; return; }
+  const me = pos[ui.pov], others = S.figs.filter((f) => f.id !== ui.pov && pos[f.id]);
+  const sees = others.filter((f) => angleTo(me, pos[f.id]) <= 45).map((f) => f.label);
+  const behind = others.filter((f) => angleTo(me, pos[f.id]) > 120).map((f) => f.label);
+  const near = others.slice().sort((a, b) => dist(me, pos[a.id]) - dist(me, pos[b.id]))[0];
+  $('#povTitle').textContent = 'À la place de : ' + figById(ui.pov).label;
+  $('#povText').textContent = `Je vois : ${sees.join(', ') || 'personne'} · Derrière moi : ${behind.join(', ') || 'personne'} · Le plus proche : ${near ? near.label : '—'}`;
+  bar.hidden = false;
+}
+function renderPres() {
+  const st = S.steps[S.idx];
+  $('#presStep').textContent = `Étape ${S.idx + 1} sur ${S.steps.length} · ${st.type}`;
+  $('#presTitle').textContent = st.title;
+}
+function observations() {
+  const pos = cur(), out = [];
+  if (pos.focus) S.figs.forEach((f) => { if (f.id !== 'focus' && pos[f.id] && angleTo(pos.focus, pos[f.id]) > 60 && out.length < 3) out.push(`${f.label} est hors du champ de vision du Focus : est-ce important pour toi ?`); });
+  S.figs.forEach((f) => { if (pos[f.id] && !inside(pos[f.id])) out.push(`${f.label} est en dehors du système : qui le remarque ?`); });
+  for (let i = 0; i < S.figs.length; i++) for (let j = i + 1; j < S.figs.length; j++) {
+    const a = S.figs[i], b = S.figs[j];
+    if (pos[a.id] && pos[b.id] && angleTo(pos[a.id], pos[b.id]) < 30 && angleTo(pos[b.id], pos[a.id]) < 30) out.push(`${a.label} et ${b.label} se regardent : qu’est-ce que cela fait ?`);
+  }
+  if (pos.focus) S.figs.forEach((f) => { if (f.id !== 'focus' && pos[f.id] && inside(pos[f.id]) && dist(pos.focus, pos[f.id]) > 300) out.push(`${f.label} est loin du Focus : quelle distance serait juste ?`); });
+  return out.slice(0, 6);
+}
+function renderSide() {
+  const f = ui.sel && figById(ui.sel), pos = cur(), stepType = S.steps[S.idx].type;
+  const panel = $('#selPanel');
+  if (!f) {
+    panel.innerHTML = `<h2 class="cap">Figure sélectionnée</h2><p style="margin:0;font-size:14px;color:var(--muted);line-height:1.5">Touchez une figure sur la planche, ou ajoutez-en une depuis la bibliothèque.</p>`;
+  } else {
+    const onStep = !!pos[f.id], key = S.idx + ':' + f.id;
+    panel.innerHTML = `
+      <h2 class="cap">Figure sélectionnée</h2>
+      <label class="field" style="font-size:12px;color:var(--muted);font-weight:400">Libellé
+        <input id="selLabel" value="${esc(f.label)}" maxlength="40" style="min-height:40px;font-size:15px;color:var(--ink)">
+      </label>
+      <div class="row" role="group" aria-label="Couleur">${COLORS.map(([c, n]) => `<button type="button" class="sw" data-color="${c}" style="background:${c}" aria-label="${n}" aria-pressed="${f.color === c}"></button>`).join('')}</div>
+      <div class="row">
+        ${['S', 'M', 'L'].map((z) => `<button type="button" class="btn sm size" data-size="${z}" aria-pressed="${f.size === z}" style="min-width:44px">${z}</button>`).join('')}
+        <button type="button" class="btn sm" data-rot="-15" aria-label="Tourner à gauche de 15 degrés" style="font-size:16px;min-width:44px">↺</button>
+        <button type="button" class="btn sm" data-rot="15" aria-label="Tourner à droite de 15 degrés" style="font-size:16px;min-width:44px">↻</button>
+      </div>
+      ${onStep ? `<div class="row">
+        <button type="button" class="btn sm ${ui.cone[f.id] ? 'on' : ''}" id="coneBtn" aria-pressed="${!!ui.cone[f.id]}">Cône de regard</button>
+        <button type="button" class="btn sm dark" id="povBtn">Se mettre à sa place</button>
+        <button type="button" class="btn sm" id="outBtn">${inside(pos[f.id]) ? 'Hors du système' : 'Remettre dans le système'}</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn sm danger" id="delFigBtn">Retirer de cette étape</button>
+        <button type="button" class="btn sm danger" id="delFigAllBtn">Supprimer de toute la séance</button>
+      </div>
+      <label class="field" style="font-size:12px;color:var(--muted);font-weight:400">Ressenti exprimé (étape ${S.idx + 1})
+        <textarea id="selNote" rows="2" style="font-size:14px;color:var(--ink)">${esc(S.notes[key] || '')}</textarea>
+      </label>` : `<p style="margin:0;font-size:13px;color:var(--muted)">Cette figure n'est pas sur l'étape courante.</p>
+      <div class="row"><button type="button" class="btn sm" id="putBackBtn">Remettre sur la planche</button><button type="button" class="btn sm danger" id="delFigAllBtn">Supprimer de toute la séance</button></div>`}`;
+  }
+  $('#guideTitle').textContent = 'Guide · ' + stepType;
+  $('#guideList').innerHTML = (QUESTIONS[stepType] || QUESTIONS['Intervention']).map((q) => `<p>« ${esc(q)} »</p>`).join('');
+  $('#obsBtn').textContent = ui.obs ? 'Masquer' : 'Afficher'; $('#obsBtn').setAttribute('aria-pressed', String(ui.obs)); $('#obsBtn').classList.toggle('on', ui.obs);
+  $('#obsList').innerHTML = ui.obs ? (observations().map((o) => `<div class="obs">${esc(o)}</div>`).join('') || '<div class="obs">Rien de particulier à signaler.</div>')
+    : '<p style="margin:0;font-size:12px;line-height:1.45;color:var(--muted)">Désactivées par défaut. Calculées depuis la géométrie, posées en questions, jamais interprétées.</p>';
+  $('#phrTitle').textContent = 'Phrases · ' + S.ctx;
+  $('#phrList').innerHTML = S.phrases.map((p, i) => `<button type="button" class="phr" data-phr="${i}">${esc(p)}</button>`).join('');
+  renderJournal();
+}
+function renderJournal() { $('#journal').innerHTML = S.journal.slice(0, 8).map((j) => `<div><time>${esc(j.t)}</time><span>${esc(j.s)}</span></div>`).join(''); }
+function miniSvg(st, size) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 600 600" aria-hidden="true" style="flex:none"><circle cx="300" cy="300" r="296" fill="#EFE6D6"/><circle cx="300" cy="300" r="252" fill="#E7D5B5"/>` +
+    S.figs.filter((f) => st.pos[f.id]).map((f) => { const p = st.pos[f.id], r = (SIZES[f.size] || 24) + 10; const a = p[2] * Math.PI / 180; return `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${f.color}"/><line x1="${p[0]}" y1="${p[1]}" x2="${p[0] + Math.sin(a) * (r + 22)}" y2="${p[1] - Math.cos(a) * (r + 22)}" stroke="${f.color}" stroke-width="12" stroke-linecap="round"/>`; }).join('') + '</svg>';
+}
+function renderSteps() {
+  $('#steps').innerHTML = S.steps.map((st, i) => `<li><button type="button" class="step" data-step="${i}" aria-current="${i === S.idx ? 'step' : 'false'}">${miniSvg(st, 54)}<span style="min-width:0"><small style="color:${TYPE_COLOR[st.type] || '#6B655C'}">${i + 1} · ${esc(st.type)}</small><b>${esc(st.title)}</b></span></button></li>`).join('');
+  const st = S.steps[S.idx];
+  if (document.activeElement !== $('#stepTitle')) $('#stepTitle').value = st.title;
+  $('#stepType').value = st.type;
+  $('#delStepBtn').disabled = S.steps.length < 2;
+  $('#ghostBtn').setAttribute('aria-pressed', String(ui.ghost)); $('#ghostBtn').classList.toggle('on', ui.ghost);
+  const c = $(`[data-step="${S.idx}"]`); if (c) c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function changed(opts) { renderBoard(); renderPov(); renderSide(); renderSteps(); renderPres(); renderUndo(); scheduleSave(); }
+
+/* =================== SÉANCE : ACTIONS =================== */
+function select(id) { ui.sel = id; renderBoard(); renderSide(); }
+function setPos(id, v) { cur()[id] = [Math.round(v[0] * 10) / 10, Math.round(v[1] * 10) / 10, v[2]]; }
+function addFig(l) {
+  snap();
+  const id = uid(), n = S.figs.length;
+  S.figs.push({ id, label: l.name || l.label, kind: l.kind, color: l.color, size: l.size });
+  cur()[id] = [300 + Math.cos(n * 2.4) * 60, 300 + Math.sin(n * 2.4) * 60, 0];
+  ui.sel = id; log((l.name || l.label) + ' ajouté'); changed();
+  setTimeout(() => { const i = $('#selLabel'); if (i && ui.mode === 'fac') { i.focus(); i.select(); } }, 30);
+}
+function removeFig(id, all) {
+  const f = figById(id); if (!f) return;
+  const steps = clone(S.steps);
+  if (all) steps.forEach((s) => { delete s.pos[id]; }); else delete steps[S.idx].pos[id];
+  const still = steps.some((s) => s.pos[id]);
+  if (!still && S.figs.length < 2) { toast('Il faut garder au moins une figure.'); return; }
+  snap();
+  S.steps = steps; if (!still) S.figs = S.figs.filter((x) => x.id !== id);
+  if (ui.pov === id) ui.pov = null;
+  const left = S.figs.filter((x) => cur()[x.id]); ui.sel = left.length ? left[left.length - 1].id : null;
+  log(f.label + (all || !still ? ' supprimé de toute la séance' : ' retiré de l’étape ' + (S.idx + 1)));
+  changed(); toast(f.label + (all ? ' supprimé de la séance' : ' retiré') + ' · « Revenir en arrière » pour annuler');
+}
+function freeze() {
+  snap();
+  const n = S.steps.length;
+  S.steps.push({ type: S.steps.length >= 1 ? 'Intervention' : 'Image initiale', title: 'Étape ' + (n + 1), pos: clone(cur()) });
+  S.idx = n; log('Étape ' + (n + 1) + ' figée'); changed();
+  setTimeout(() => { $('#stepTitle').focus(); $('#stepTitle').select(); }, 30);
+}
+function goStep(i) { S.idx = i; ui.pov = ui.pov && cur()[ui.pov] ? ui.pov : null; if (ui.sel && !cur()[ui.sel]) { /* garde la sélection */ } changed(); }
+function play() {
+  clearTimeout(ui.playing); ui.pov = null;
+  const last = S.steps.length - 1;
+  if (reduced() || last === 0) { goStep(last); return; }
+  goStep(0);
+  const go = (i) => { ui.playing = setTimeout(() => { goStep(i); if (i < last) go(i + 1); else ui.playing = null; }, 1300); };
+  go(1);
+}
+
+/* ---- pointeur : déplacer / tourner ---- */
+function svgPoint(e) {
+  const m = boardRot.getScreenCTM(); if (!m) return [300, 300];
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(m.inverse()); return [q.x, q.y];
+}
+figsG.addEventListener('pointerdown', (e) => {
+  const g = e.target.closest('.fig'); if (!g || !S) return;
+  const id = g.dataset.id;
+  if (e.target.closest('.del')) { e.preventDefault(); e.stopPropagation(); return; }
+  if (ui.mode === 'pres') return;
+  if (ui.pov) { select(id); return; }
+  e.preventDefault();
+  ui.futSave = fut.slice(); snap(); ui.startPos = JSON.stringify(cur()[id]);
+  const isHandle = !!e.target.closest('[data-handle]');
+  if (isHandle) ui.rot = id; else { ui.drag = id; const p = svgPoint(e), q = cur()[id]; ui.off = [q[0] - p[0], q[1] - p[1]]; }
+  g.classList.add('dragging'); g.setPointerCapture(e.pointerId);
+  if (ui.sel !== id) { ui.sel = id; renderBoard(); renderSide(); g.classList.add('dragging'); }
+  g.focus({ preventScroll: true });
+});
+figsG.addEventListener('pointermove', (e) => {
+  const id = ui.drag || ui.rot; if (!id) return;
+  const p = svgPoint(e), q = cur()[id];
+  if (ui.drag) setPos(id, [Math.max(16, Math.min(584, p[0] + ui.off[0])), Math.max(16, Math.min(584, p[1] + ui.off[1])), q[2]]);
+  else { let a = Math.atan2(p[0] - q[0], -(p[1] - q[1])) * 180 / Math.PI; a = Math.round(a / 5) * 5; const prev = q[2]; while (a - prev > 180) a -= 360; while (prev - a > 180) a += 360; setPos(id, [q[0], q[1], a]); }
+  moveFigEl(id);
+});
+function endPointer() {
+  const id = ui.drag || ui.rot; if (!id) return;
+  const g = figEls.get(id); if (g) g.classList.remove('dragging');
+  const was = ui.rot ? 'tourné' : 'déplacé';
+  ui.drag = null; ui.rot = null;
+  if (JSON.stringify(cur()[id]) === ui.startPos) { hist.pop(); fut = ui.futSave || []; }
+  else { const f = figById(id); if (f && ui.mode === 'client') log(f.label + ' ' + was + ' par le client'); }
+  changed();
+}
+figsG.addEventListener('pointerup', endPointer);
+figsG.addEventListener('pointercancel', endPointer);
+figsG.addEventListener('click', (e) => {
+  const g = e.target.closest('.fig'); if (!g) return;
+  if (e.target.closest('.del')) { removeFig(g.dataset.id, false); return; }
+});
+figsG.addEventListener('focusin', (e) => { const g = e.target.closest('.fig'); if (g && ui.sel !== g.dataset.id && !ui.drag && !ui.rot) select(g.dataset.id); });
+figsG.addEventListener('keydown', (e) => {
+  const g = e.target.closest('.fig'); if (!g || e.ctrlKey || e.metaKey) return;
+  const id = g.dataset.id, q = cur()[id]; if (!q) return;
+  const s = e.altKey ? 2 : 8; let v = null;
+  if (e.key === 'ArrowLeft') v = [q[0] - s, q[1], q[2]];
+  else if (e.key === 'ArrowRight') v = [q[0] + s, q[1], q[2]];
+  else if (e.key === 'ArrowUp') v = [q[0], q[1] - s, q[2]];
+  else if (e.key === 'ArrowDown') v = [q[0], q[1] + s, q[2]];
+  else if (e.key === '[') v = [q[0], q[1], q[2] - 15];
+  else if (e.key === ']') v = [q[0], q[1], q[2] + 15];
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); if (ui.mode !== 'pres') removeFig(id, false); setTimeout(() => { const n = ui.sel && figEls.get(ui.sel); if (n) n.focus(); }, 30); return; }
+  else if (e.key === 'Enter' && ui.mode === 'fac') { e.preventDefault(); const i = $('#selLabel'); if (i) { i.focus(); i.select(); } return; }
+  if (v && ui.mode !== 'pres' && !ui.pov) {
+    e.preventDefault();
+    const last = hist[hist.length - 1];
+    if (!(ui.kbId === id && Date.now() - ui.kbT < 900 && last)) snap();
+    ui.kbId = id; ui.kbT = Date.now();
+    setPos(id, [Math.max(16, Math.min(584, v[0])), Math.max(16, Math.min(584, v[1])), v[2]]); moveFigEl(id);
+    clearTimeout(ui.kbTimer); ui.kbTimer = setTimeout(changed, 250);
+  }
+});
+
+/* ---- en-tête ---- */
+$$('.seg button').forEach((b) => b.addEventListener('click', () => { setMode(b.dataset.mode); if (b.dataset.mode === 'client') log('Mode Client'); }));
+$('#homeBtn').addEventListener('click', () => { store.save(S); showHome(); });
+$('#sTitle').addEventListener('input', (e) => { S.title = e.target.value || 'Séance sans titre'; scheduleSave(); });
+$$('.undoBtn').forEach((b) => b.addEventListener('click', undo));
+$$('.redoBtn').forEach((b) => b.addEventListener('click', redo));
+$$('.freezeBtn').forEach((b) => b.addEventListener('click', freeze));
+$('#doneBtn').addEventListener('click', () => { setMode('fac'); log('Le client a terminé sa mise en place'); });
+$('#exportBtn').addEventListener('click', (e) => { e.stopPropagation(); const m = $('#exportMenu'); m.hidden = !m.hidden; $('#exportBtn').setAttribute('aria-expanded', String(!m.hidden)); });
+document.addEventListener('click', (e) => { if (!e.target.closest('.menu')) { $('#exportMenu').hidden = true; $('#exportBtn').setAttribute('aria-expanded', 'false'); } });
+$('#exportMenu').addEventListener('click', (e) => { const b = e.target.closest('[data-export]'); if (!b) return; $('#exportMenu').hidden = true; doExport(b.dataset.export); });
+$('#clearBtn').addEventListener('click', () => $('#clearDlg').showModal());
+$('#clearNo').addEventListener('click', () => $('#clearDlg').close());
+$('#clearExport').addEventListener('click', () => doExport('json'));
+$('#clearYes').addEventListener('click', () => {
+  $('#clearDlg').close(); const id = S.id; store.remove(id); hist = []; fut = []; S = null; showHome(); toast('Séance effacée de cet appareil.');
+});
+
+/* ---- bibliothèque ---- */
+$('#ctxChips').addEventListener('click', (e) => { const b = e.target.closest('[data-sctx]'); if (!b) return; S.ctx = b.dataset.sctx; S.phrases = clone(PHRASES[S.ctx] || []); renderHead(); renderLib(); renderSide(); scheduleSave(); });
+$('#libList').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) addFig(LIB[+b.dataset.add]); });
+
+/* ---- panneau ---- */
+$('#selPanel').addEventListener('input', (e) => {
+  const f = figById(ui.sel); if (!f) return;
+  if (e.target.id === 'selLabel') { f.label = e.target.value || '—'; const g = figEls.get(f.id); if (g) g.children[2].textContent = f.label; scheduleSave(); }
+  if (e.target.id === 'selNote') { S.notes[S.idx + ':' + f.id] = e.target.value; scheduleSave(); }
+});
+$('#selPanel').addEventListener('change', (e) => {
+  const f = figById(ui.sel); if (!f) return;
+  if (e.target.id === 'selLabel') { renderSteps(); renderBoard(); }
+  if (e.target.id === 'selNote' && e.target.value.trim()) log(f.label + ' : « ' + e.target.value.trim().slice(0, 120) + ' »');
+});
+$('#selPanel').addEventListener('keydown', (e) => { if (e.target.id === 'selLabel' && e.key === 'Enter') { e.preventDefault(); const g = figEls.get(ui.sel); if (g) g.focus(); } });
+$('#selPanel').addEventListener('click', (e) => {
+  const f = figById(ui.sel); if (!f) return; const t = e.target.closest('button'); if (!t) return; const pos = cur();
+  if (t.dataset.color) { snap(); f.color = t.dataset.color; changed(); }
+  else if (t.dataset.size) { snap(); f.size = t.dataset.size; changed(); }
+  else if (t.dataset.rot && pos[f.id]) { snap(); const q = pos[f.id]; setPos(f.id, [q[0], q[1], q[2] + (+t.dataset.rot)]); changed(); }
+  else if (t.id === 'coneBtn') { ui.cone[f.id] = !ui.cone[f.id]; renderBoard(); renderSide(); }
+  else if (t.id === 'povBtn') { ui.pov = f.id; log('Vue depuis ' + f.label); renderBoard(); renderPov(); }
+  else if (t.id === 'outBtn') {
+    snap(); const q = pos[f.id];
+    if (inside(q)) { const a = Math.atan2(q[1] - 300, q[0] - 300) || 0.8; setPos(f.id, [300 + Math.cos(a) * 274, 300 + Math.sin(a) * 274, q[2]]); log(f.label + ' placé hors du système'); }
+    else { const a = Math.atan2(q[1] - 300, q[0] - 300); setPos(f.id, [300 + Math.cos(a) * 200, 300 + Math.sin(a) * 200, q[2]]); log(f.label + ' remis dans le système'); }
+    changed();
+  }
+  else if (t.id === 'delFigBtn') removeFig(f.id, false);
+  else if (t.id === 'delFigAllBtn') removeFig(f.id, true);
+  else if (t.id === 'putBackBtn') { snap(); let src = null; for (let i = S.idx; i >= 0 && !src; i--) src = S.steps[i].pos[f.id]; for (let i = S.idx; i < S.steps.length && !src; i++) src = S.steps[i].pos[f.id]; setPos(f.id, src || [300, 300, 0]); log(f.label + ' remis sur la planche'); changed(); }
+});
+$('#povExit').addEventListener('click', () => { ui.pov = null; renderBoard(); renderPov(); });
+$('#obsBtn').addEventListener('click', () => { ui.obs = !ui.obs; renderSide(); });
+$('#phrList').addEventListener('click', (e) => { const b = e.target.closest('[data-phr]'); if (b) log('Phrase : « ' + S.phrases[+b.dataset.phr] + ' »'); });
+const addPhrase = () => { const v = $('#phrNew').value.trim(); if (!v) return; S.phrases.push(v); $('#phrNew').value = ''; renderSide(); scheduleSave(); };
+$('#phrAdd').addEventListener('click', addPhrase);
+$('#phrNew').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPhrase(); } });
+$('#jNew').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.value.trim()) { e.preventDefault(); log(e.target.value.trim()); e.target.value = ''; } });
+
+/* ---- étapes ---- */
+$('#steps').addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) { clearTimeout(ui.playing); goStep(+b.dataset.step); } });
+$('#stepTitle').addEventListener('input', (e) => { S.steps[S.idx].title = e.target.value; renderPres(); scheduleSave(); });
+$('#stepTitle').addEventListener('change', renderSteps);
+$('#stepType').addEventListener('change', (e) => { snap(); S.steps[S.idx].type = e.target.value; changed(); });
+$('#playBtn').addEventListener('click', play);
+$('#ghostBtn').addEventListener('click', () => { ui.ghost = !ui.ghost; renderBoard(); renderSteps(); });
+$('#delStepBtn').addEventListener('click', () => {
+  if (S.steps.length < 2) return; snap(); const t = S.steps[S.idx].title;
+  S.steps.splice(S.idx, 1); S.idx = Math.max(0, S.idx - 1); log('Étape « ' + t + ' » supprimée'); changed(); toast('Étape supprimée · « Revenir en arrière » pour annuler');
+});
+
+/* ---- raccourcis globaux ---- */
+document.addEventListener('keydown', (e) => {
+  if (!S || $('#session').hidden) return;
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) {
+    const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return;
+    e.preventDefault(); if (e.shiftKey) redo(); else undo();
+  } else if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || e.key === 'Y')) {
+    const t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return; e.preventDefault(); redo();
+  } else if (e.key === 'Escape') { if (ui.pov) { ui.pov = null; renderBoard(); renderPov(); } $('#exportMenu').hidden = true; }
+});
+window.addEventListener('beforeunload', () => { if (S) store.save(S); });
+
+/* =================== EXPORTS =================== */
+function anonymized() {
+  const s = clone(S), count = {};
+  const role = { focus: 'Focus', adult: 'Personne', child: 'Enfant', abstract: 'Élément', group: 'Groupe' };
+  s.figs.forEach((f) => { const r = role[f.kind] || 'Figure'; count[r] = (count[r] || 0) + 1; f.label = f.kind === 'focus' ? 'Focus' : r + ' ' + count[r]; });
+  s.title = 'Séance anonymisée'; s.question = ''; s.goal = ''; s.notes = {}; s.journal = [];
+  return s;
+}
+function doExport(kind) {
+  if (!S) return;
+  if (kind === 'json' || kind === 'json-anon') {
+    const data = kind === 'json' ? clone(S) : anonymized(); data.v = SCHEMA; data.exported = new Date().toISOString();
+    download(slug(data.title) + '.constellation.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    log(kind === 'json' ? 'Séance exportée (.json)' : 'Séance anonymisée exportée'); return;
+  }
+  if (kind === 'png') {
+    const st = S.steps[S.idx], W = 1200;
+    const body = S.figs.filter((f) => st.pos[f.id]).map((f) => {
+      const p = st.pos[f.id], r = SIZES[f.size] || 24, op = inside(p) ? 1 : 0.45;
+      let inner = `<path d="M-8 ${-r + 4}L0 ${-r - 12}L8 ${-r + 4}Z" fill="${f.color}"/><path d="${bodyPath(f.kind, r)}" fill="${f.color}"/>`;
+      if (f.kind === 'focus') inner += `<circle r="${r - 8}" fill="none" stroke="#FBF8F2" stroke-width="3"/>`;
+      if (f.kind === 'group') inner += `<circle cx="-7" cy="3" r="3.5" fill="#FBF8F2"/><circle cx="7" cy="3" r="3.5" fill="#FBF8F2"/><circle cx="0" cy="-7" r="3.5" fill="#FBF8F2"/>`;
+      return `<g transform="translate(${p[0]} ${p[1]})" opacity="${op}"><circle cy="5" r="${r}" fill="#000" opacity=".12"/><g transform="rotate(${p[2]})">${inner}</g><text y="${r + 20}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#2B2A28" stroke="#FBF8F2" stroke-width="4" paint-order="stroke">${esc(f.label)}</text></g>`;
+    }).join('');
+    const src = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W + 90}" viewBox="0 -60 600 690"><rect x="0" y="-60" width="600" height="690" fill="#F4EFE6"/><text x="300" y="-26" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#2B2A28">${esc(S.title)} — ${esc(st.title)}</text><circle cx="300" cy="300" r="296" fill="#EFE6D6"/><circle cx="300" cy="300" r="274" fill="none" stroke="#C9B48F" stroke-width="1.5" stroke-dasharray="4 8"/><circle cx="300" cy="300" r="252" fill="#E7D5B5" stroke="#CDB68C" stroke-width="2"/>${body}<text x="300" y="620" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#6B655C">Étape ${S.idx + 1} · ${esc(st.type)} · Constellation — IAgora · créé par Jean-François Thiriet · www.jfthiriet.fr</text></svg>`;
+    const img = new Image();
+    img.onload = () => { const c = document.createElement('canvas'); c.width = W; c.height = W + 90; const x = c.getContext('2d'); x.drawImage(img, 0, 0, W, W + 90); c.toBlob((b) => { download(slug(S.title) + '-etape-' + (S.idx + 1) + '.png', b); log('Image de l’étape ' + (S.idx + 1) + ' exportée'); }); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src); return;
+  }
+  if (kind === 'print') {
+    const steps = S.steps.map((st, i) => {
+      const notes = S.figs.map((f) => S.notes[i + ':' + f.id] ? `<li><b>${esc(f.label)}</b> : ${esc(S.notes[i + ':' + f.id])}</li>` : '').join('');
+      return `<div class="rstep">${miniSvg(st, 200)}<div><h3 style="margin:0 0 4pt">${i + 1}. ${esc(st.title)}</h3><div style="color:#555;margin-bottom:6pt">${esc(st.type)}</div>${notes ? '<ul style="margin:0;padding-left:14pt">' + notes + '</ul>' : '<div style="color:#777">Aucun ressenti noté.</div>'}</div></div>`;
+    }).join('');
+    $('#report').innerHTML = `<h1>${esc(S.title)}</h1>
+      <p><b>Contexte :</b> ${esc(S.ctx)}${S.question ? '<br><b>Question :</b> « ' + esc(S.question) + ' »' : ''}${S.goal ? '<br><b>Bon résultat :</b> ' + esc(S.goal) : ''}<br><b>Date :</b> ${new Date(S.created).toLocaleDateString('fr-FR', { dateStyle: 'long' })}</p>
+      <p><b>Figures :</b> ${S.figs.map((f) => esc(f.label)).join(', ')}</p>
+      <h2 style="font-size:14pt;margin-top:14pt">Le chemin</h2>${steps}
+      <h2 style="font-size:14pt;margin-top:14pt">Journal</h2><ul>${S.journal.slice().reverse().map((j) => `<li>${esc(j.t)} — ${esc(j.s)}</li>`).join('')}</ul>
+      <p style="margin-top:18pt;color:#777;font-size:9pt">Constellation — outil d'accompagnement. Ce document ne constitue ni un diagnostic ni une interprétation.<br>IAgora · créé par Jean-François Thiriet · www.jfthiriet.fr</p>`;
+    log('Compte rendu imprimé'); setTimeout(() => window.print(), 50);
+  }
+}
+
+/* =================== DÉMARRAGE =================== */
+renderHome();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Constellation — planche systémique (IAgora)",
+  "short_name": "Constellation",
+  "description": "Planche systémique numérique pour constellations familiales, organisationnelles et structurelles. Hors ligne, données sur l'appareil. Créé par Jean-François Thiriet — www.jfthiriet.fr",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4EFE6",
+  "theme_color": "#F4EFE6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
