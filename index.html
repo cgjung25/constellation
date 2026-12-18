@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Constellation — planche systémique</title>
+<meta name="claude:search" content="Planche systémique numérique pour mener des constellations familiales, organisationnelles et structurelles. On place et oriente des figures sur une planche ronde en bois clair, on fige les étapes, on rejoue le chemin et on se met à la place d'une figure. Outil de coaching proche d'un Systembrett ou d'une planche de constellation, avec modes facilitateur, client et présentation.">
 <meta name="description" content="Planche systémique numérique pour coachs, consultants et thérapeutes : constellations familiales, organisationnelles et structurelles. Hors ligne, données sur l'appareil.">
 <meta name="theme-color" content="#F4EFE6">
 <link rel="manifest" href="manifest.webmanifest">
@@ -234,7 +235,7 @@ dialog p{margin:0 0 10px;font-size:15px;line-height:1.55}
   </div>
   <footer class="credit-foot">
     <img src="logo-iagora.png" alt="" width="34" height="31">
-    <span>Constellation — créé par <strong>Jean-François Thiriet</strong> · <a href="https://www.jfthiriet.fr" target="_blank" rel="noopener">www.jfthiriet.fr</a> · IAgora</span>
+    <span>Constellation — créé par <strong>Jean-François Thiriet</strong> · <a href="https://www.jfthiriet.fr" target="_blank" rel="noopener">www.jfthiriet.fr</a> · IAgora · <a href="https://cgjung25.github.io/constellation/" target="_blank" rel="noopener">version installable</a> · <a href="https://github.com/cgjung25/constellation" target="_blank" rel="noopener">code source</a></span>
   </footer>
 </div>
 
@@ -460,25 +461,42 @@ function bodyPath(kind, r) {
 }
 const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); }
-function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+// Dans Claude (artefact), les téléchargements passent par la capacité « downloads ».
+const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+let DL = null;
+if (IN_CLAUDE) { try { window.claude.use('downloads').then((d) => { DL = d; }).catch(() => {}); } catch (e) { /* indisponible */ } }
+async function download(name, blob) {
+  if (IN_CLAUDE) {
+    if (!DL) { toast('Le téléchargement n’est pas disponible ici. Utilisez la version installable : cgjung25.github.io/constellation'); return false; }
+    try { await DL.save({ filename: name, data: blob }); toast('Fichier enregistré : ' + name); return true; }
+    catch (e) { if (!e || e.code !== 'declined') toast('Téléchargement impossible ici (' + ((e && e.code) || 'erreur') + ').'); return false; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); return true;
+}
 const slug = (s) => (s || 'seance').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'seance';
 
 /* ---------- stockage local ---------- */
+// Stockage local protégé : si le navigateur le refuse, on garde les séances en mémoire (et on prévient).
+const mem = {}; let memOnly = false;
+const ls = {
+  get(k) { try { const v = localStorage.getItem(k); return v != null ? v : (k in mem ? mem[k] : null); } catch (e) { return k in mem ? mem[k] : null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; if (!memOnly) { memOnly = true; toast('Stockage indisponible ici : la séance n’est gardée que tant que la page est ouverte. Exportez-la.'); } } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* rien */ } delete mem[k]; },
+  keys() { let k = []; try { k = Object.keys(localStorage); } catch (e) { /* rien */ } return k.concat(Object.keys(mem)); }
+};
 const store = {
-  index() { try { return JSON.parse(localStorage.getItem(LS_INDEX)) || []; } catch (e) { return []; } },
-  setIndex(ix) { localStorage.setItem(LS_INDEX, JSON.stringify(ix)); },
-  load(id) { try { return JSON.parse(localStorage.getItem(LS_PREFIX + id)); } catch (e) { return null; } },
+  index() { try { return JSON.parse(ls.get(LS_INDEX)) || []; } catch (e) { return []; } },
+  setIndex(ix) { ls.set(LS_INDEX, JSON.stringify(ix)); },
+  load(id) { try { return JSON.parse(ls.get(LS_PREFIX + id)); } catch (e) { return null; } },
   save(s) {
     s.updated = Date.now();
-    try {
-      localStorage.setItem(LS_PREFIX + s.id, JSON.stringify(s));
-      const ix = this.index().filter((x) => x.id !== s.id);
-      ix.unshift({ id: s.id, title: s.title, ctx: s.ctx, steps: s.steps.length, updated: s.updated });
-      this.setIndex(ix);
-    } catch (e) { toast('Espace de stockage plein : exportez puis effacez d’anciennes séances.'); }
+    ls.set(LS_PREFIX + s.id, JSON.stringify(s));
+    const ix = this.index().filter((x) => x.id !== s.id);
+    ix.unshift({ id: s.id, title: s.title, ctx: s.ctx, steps: s.steps.length, updated: s.updated });
+    this.setIndex(ix);
   },
-  remove(id) { localStorage.removeItem(LS_PREFIX + id); this.setIndex(this.index().filter((x) => x.id !== id)); },
-  clearAll() { this.index().forEach((x) => localStorage.removeItem(LS_PREFIX + x.id)); Object.keys(localStorage).filter((k) => k.startsWith('constellation.')).forEach((k) => localStorage.removeItem(k)); }
+  remove(id) { ls.del(LS_PREFIX + id); this.setIndex(this.index().filter((x) => x.id !== id)); },
+  clearAll() { this.index().forEach((x) => ls.del(LS_PREFIX + x.id)); ls.keys().filter((k) => k.startsWith('constellation.')).forEach((k) => ls.del(k)); }
 };
 
 /* ---------- état ---------- */
@@ -990,13 +1008,20 @@ function doExport(kind) {
       <h2 style="font-size:14pt;margin-top:14pt">Le chemin</h2>${steps}
       <h2 style="font-size:14pt;margin-top:14pt">Journal</h2><ul>${S.journal.slice().reverse().map((j) => `<li>${esc(j.t)} — ${esc(j.s)}</li>`).join('')}</ul>
       <p style="margin-top:18pt;color:#777;font-size:9pt">Constellation — outil d'accompagnement. Ce document ne constitue ni un diagnostic ni une interprétation.<br>IAgora · créé par Jean-François Thiriet · www.jfthiriet.fr</p>`;
+    if (IN_CLAUDE) {
+      // L'impression est bloquée dans Claude : on remet le compte rendu en fichier HTML imprimable.
+      const doc = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${esc(S.title)} — compte rendu</title><style>body{font-family:system-ui,sans-serif;max-width:780px;margin:32px auto;padding:0 20px;color:#111;line-height:1.5}h1{font-family:Georgia,serif}.rstep{display:flex;gap:18px;align-items:flex-start;margin:14px 0;padding-top:14px;border-top:1px solid #ccc;break-inside:avoid}.rstep svg{width:180px;height:180px;flex:none}</style></head><body>${$('#report').innerHTML}</body></html>`;
+      download(slug(S.title) + '-compte-rendu.html', new Blob([doc], { type: 'text/html' })).then((ok) => { if (ok) log('Compte rendu exporté (.html)'); });
+      return;
+    }
     log('Compte rendu imprimé'); setTimeout(() => window.print(), 50);
   }
 }
 
 /* =================== DÉMARRAGE =================== */
 renderHome();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+if (IN_CLAUDE) { const b = $('[data-export="print"]'); if (b) b.textContent = 'Compte rendu (.html, à imprimer)'; }
+if (!IN_CLAUDE && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 </script>
